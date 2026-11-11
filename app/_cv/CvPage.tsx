@@ -1,18 +1,28 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { experience, formatPeriod, profile, skills } from "@/content/profile";
+import { CONTENT, formatPeriod } from "@/content";
+import type { Locale } from "@/content/types";
 import { hanken, plexMono } from "@/lib/fonts";
+import { LangSwitch } from "../LangSwitch";
 import { PrintButton } from "./PrintButton";
 import styles from "./cv.module.css";
 
-export const metadata: Metadata = { title: "CV" };
+export function CvPage({ locale }: { locale: Locale }) {
+  const content = CONTENT[locale];
+  const { profile, experience, skills, ui } = content;
 
-export default function CvPage() {
   return (
     <div className={`${styles.page} ${hanken.variable} ${plexMono.variable}`}>
       <div className={styles.toolbar}>
-        <Link href="/">← Volver</Link>
-        <PrintButton />
+        <Link href={`${content.base}/`}>{ui.cv.back}</Link>
+        <div className={styles.toolbarEnd}>
+          <LangSwitch
+            current={locale}
+            label={ui.languageLabel}
+            links={{ es: `${CONTENT.es.base}/cv/`, en: `${CONTENT.en.base}/cv/` }}
+            className={styles.lang}
+          />
+          <PrintButton label={ui.cv.print} />
+        </div>
       </div>
 
       <article className={styles.sheet}>
@@ -31,7 +41,7 @@ export default function CvPage() {
         </header>
 
         <section className={styles.section}>
-          <h2>Perfil</h2>
+          <h2>{ui.cv.profile}</h2>
           <p>
             {profile.pitch} {profile.summary} {profile.about}
           </p>
@@ -39,14 +49,14 @@ export default function CvPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>Experiencia</h2>
+          <h2>{ui.cv.experience}</h2>
           {experience.map((job) => (
             <div key={job.id} className={styles.job}>
               <div className={styles.jobHead}>
                 <h3>
                   {job.role} <span>· {job.company}</span>
                 </h3>
-                <p>{formatPeriod(job.start, job.end)}</p>
+                <p>{formatPeriod(job.start, job.end, content)}</p>
               </div>
               <p className={styles.jobContext}>{job.context}</p>
               <ul>
@@ -59,7 +69,7 @@ export default function CvPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>Conocimiento</h2>
+          <h2>{ui.cv.skills}</h2>
           <dl className={styles.skills}>
             {skills.map((group) => (
               <div key={group.id}>
@@ -71,7 +81,7 @@ export default function CvPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>Formación e idiomas</h2>
+          <h2>{ui.cv.education}</h2>
           <p>
             {profile.education.degree}, {profile.education.school} ({profile.education.status}).
           </p>

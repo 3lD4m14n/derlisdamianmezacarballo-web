@@ -24,6 +24,40 @@
   text-underline-offset: 3px;
 }
 
+.toolbarEnd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang {
+  display: flex;
+  gap: 2px;
+}
+
+.lang a {
+  display: block;
+  padding: 10px 8px;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.55;
+}
+
+.lang a:hover {
+  opacity: 1;
+}
+
+.lang a[aria-current="true"] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
 .printButton {
   padding: 10px 14px;
   background: var(--ink);

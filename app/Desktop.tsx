@@ -2,16 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { experience, formatDuration, formatPeriod, metrics, monthIndex, profile, projects, skills } from "@/content/profile";
+import { formatDuration, formatPeriod, monthIndex } from "@/content";
+import type { Content, Locale, Workspace } from "@/content/types";
+import { LangSwitch } from "./LangSwitch";
 import styles from "./macchiato.module.css";
-
-const WORKSPACES = [
-  { id: "inicio", label: "inicio", title: "fastfetch" },
-  { id: "experiencia", label: "experiencia", title: "lazygit ~/carrera" },
-  { id: "proyectos", label: "proyectos", title: "yazi ~/proyectos" },
-  { id: "stack", label: "stack", title: "tree ~/stack" },
-  { id: "contacto", label: "contacto", title: "aerc" },
-];
 
 // Terminal-style "DM" drawn as pixels: box-drawing glyphs depend on each visitor's fonts.
 const LOGO_ROWS = [
@@ -59,8 +53,8 @@ function subscribeHash(onChange: () => void) {
   return () => window.removeEventListener("hashchange", onChange);
 }
 
-function readWorkspaceIndex() {
-  const index = WORKSPACES.findIndex((ws) => `#${ws.id}` === window.location.hash);
+function workspaceIndex(workspaces: Workspace[]) {
+  const index = workspaces.findIndex((ws) => `#${ws.id}` === window.location.hash);
   return index === -1 ? 0 : index;
 }
 
@@ -82,7 +76,7 @@ function readClock() {
 
 /* ---------- Window chrome ---------- */
 
-function Win({
+export function Win({
   title,
   className = "",
   primary = false,
@@ -103,9 +97,34 @@ function Win({
   );
 }
 
+/* `base` lets a page other than the desktop link back into its workspaces. */
+export function WorkspaceLinks({
+  workspaces,
+  active,
+  base = "",
+}: {
+  workspaces: Workspace[];
+  active?: number;
+  base?: string;
+}) {
+  return (
+    <ol className={styles.workspaces}>
+      {workspaces.map((ws, index) => (
+        <li key={ws.id}>
+          <a href={`${base}#${ws.id}`} aria-current={index === active ? "page" : undefined}>
+            <kbd>{index + 1}</kbd>
+            <span>{ws.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /* ---------- Workspaces ---------- */
 
-function WorkspaceHome({ onOpen }: { onOpen: (id: string) => void }) {
+function WorkspaceHome({ content, onOpen }: { content: Content; onOpen: (index: number) => void }) {
+  const { profile, metrics, ui } = content;
   return (
     <div className={`${styles.layout} ${styles.layoutHome}`}>
       <Win title="fastfetch" primary className={styles.areaFetch}>
@@ -120,33 +139,33 @@ function WorkspaceHome({ onOpen }: { onOpen: (id: string) => void }) {
             </p>
             <dl className={styles.kv}>
               <div>
-                <dt>Nombre</dt>
+                <dt>{ui.fetch.name}</dt>
                 <dd>{profile.fullName}</dd>
               </div>
               <div>
-                <dt>Rol</dt>
+                <dt>{ui.fetch.role}</dt>
                 <dd>{profile.role}</dd>
               </div>
               <div>
-                <dt>Host</dt>
+                <dt>{ui.fetch.host}</dt>
                 <dd>{profile.location}</dd>
               </div>
               <div>
-                <dt>Uptime</dt>
+                <dt>{ui.fetch.uptime}</dt>
                 <dd>{profile.tenure}</dd>
               </div>
               <div>
-                <dt>Modo</dt>
+                <dt>{ui.fetch.mode}</dt>
                 <dd>{profile.remoteShort}</dd>
               </div>
               <div>
-                <dt>Idiomas</dt>
+                <dt>{ui.fetch.languages}</dt>
                 <dd>{profile.languages.map((l) => `${l.name} (${l.level})`).join(", ")}</dd>
               </div>
               <div>
-                <dt>Formación</dt>
+                <dt>{ui.fetch.education}</dt>
                 <dd>
-                  {profile.education.degree}, UNA ({profile.education.status})
+                  {profile.education.degree}, {profile.education.schoolShort} ({profile.education.status})
                 </dd>
               </div>
             </dl>
@@ -159,24 +178,24 @@ function WorkspaceHome({ onOpen }: { onOpen: (id: string) => void }) {
         </div>
       </Win>
 
-      <Win title="nvim perfil.md" className={styles.areaBio}>
+      <Win title={ui.bioTitle} className={styles.areaBio}>
         <div className={styles.editor}>
           <p className={styles.mdHeading}># {profile.pitch}</p>
           <p>{profile.summary}</p>
           <p>{profile.about}</p>
           <p className={styles.mdLinks}>
-            <button type="button" onClick={() => onOpen("experiencia")}>
-              [ver experiencia]
+            <button type="button" onClick={() => onOpen(1)}>
+              {ui.openExperience}
             </button>{" "}
-            <button type="button" onClick={() => onOpen("proyectos")}>
-              [ver proyectos]
+            <button type="button" onClick={() => onOpen(2)}>
+              {ui.openProjects}
             </button>{" "}
-            <Link href="/cv/">[abrir cv]</Link>
+            <Link href={`${content.base}/cv/`}>{ui.openCv}</Link>
           </p>
         </div>
       </Win>
 
-      <Win title="métricas" className={styles.areaStats}>
+      <Win title={ui.metricsTitle} className={styles.areaStats}>
         <ul className={styles.stats}>
           {metrics.map((metric, index) => (
             <li key={metric.id} style={{ "--accent": `var(--${["red", "peach", "mauve", "green"][index]})` } as React.CSSProperties}>
@@ -193,13 +212,14 @@ function WorkspaceHome({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-function WorkspaceExperience({ nowMonth }: { nowMonth: number }) {
+function WorkspaceExperience({ content, nowMonth }: { content: Content; nowMonth: number }) {
+  const { experience, ui } = content;
   const [selectedId, setSelectedId] = useState(experience[0].id);
   const job = experience.find((entry) => entry.id === selectedId) ?? experience[0];
 
   return (
     <div className={`${styles.layout} ${styles.layoutSplit}`}>
-      <Win title="lazygit · ramas" primary>
+      <Win title={ui.branchesTitle} primary>
         <ul className={styles.branches}>
           {experience.map((entry) => {
             const end = entry.end ? monthIndex(entry.end) : nowMonth;
@@ -214,7 +234,8 @@ function WorkspaceExperience({ nowMonth }: { nowMonth: number }) {
                   <span>
                     <span className={styles.branchName}>{entry.company}</span>
                     <span className={styles.branchMeta}>
-                      {formatPeriod(entry.start, entry.end)} · {formatDuration(end - monthIndex(entry.start))}
+                      {formatPeriod(entry.start, entry.end, content)} ·{" "}
+                      {formatDuration(end - monthIndex(entry.start), content)}
                     </span>
                   </span>
                 </button>
@@ -228,7 +249,7 @@ function WorkspaceExperience({ nowMonth }: { nowMonth: number }) {
         <div className={styles.diff}>
           <h2>{job.role}</h2>
           <p className={styles.diffMeta}>
-            {job.company} · {job.place} · {formatPeriod(job.start, job.end)}
+            {job.company} · {job.place} · {formatPeriod(job.start, job.end, content)}
           </p>
           <p className={styles.diffContext}>{job.context}</p>
           <ul className={styles.diffLines}>
@@ -247,11 +268,12 @@ function WorkspaceExperience({ nowMonth }: { nowMonth: number }) {
   );
 }
 
-function WorkspaceProjects() {
+function WorkspaceProjects({ content }: { content: Content }) {
+  const { projects, ui } = content;
   return (
     <div className={`${styles.layout} ${styles.layoutProjects}`}>
       {projects.map((project, index) => (
-        <Win key={project.id} title={`~/proyectos/${project.id}`} primary={index === 0}>
+        <Win key={project.id} title={`${ui.projectsDir}/${project.id}`} primary={index === 0}>
           <div className={styles.projectCard}>
             <p className={styles.projectClient}>{project.client}</p>
             <h2>{project.title}</h2>
@@ -269,10 +291,10 @@ function WorkspaceProjects() {
   );
 }
 
-function WorkspaceStack() {
+function WorkspaceStack({ content }: { content: Content }) {
   return (
     <div className={`${styles.layout} ${styles.layoutStack}`}>
-      {skills.map((group, index) => (
+      {content.skills.map((group, index) => (
         <Win key={group.id} title={group.id} primary={index === 0}>
           <div className={styles.tree}>
             <h2>{group.label}/</h2>
@@ -288,14 +310,15 @@ function WorkspaceStack() {
   );
 }
 
-function WorkspaceContact() {
+function WorkspaceContact({ content }: { content: Content }) {
+  const { profile, ui } = content;
   return (
     <div className={styles.layoutFloat}>
-      <Win title="aerc · nuevo mensaje" primary className={styles.floating}>
+      <Win title={ui.contact.title} primary className={styles.floating}>
         <div className={styles.mail}>
           <dl className={styles.mailHead}>
             <div>
-              <dt>Para</dt>
+              <dt>{ui.contact.to}</dt>
               <dd>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </dd>
@@ -309,18 +332,18 @@ function WorkspaceContact() {
               </dd>
             </div>
             <div>
-              <dt>Adjunto</dt>
+              <dt>{ui.contact.attachment}</dt>
               <dd>
-                <Link href="/cv/">cv-derlis-meza</Link>
+                <Link href={`${content.base}/cv/`}>{ui.contact.cvFile}</Link>
               </dd>
             </div>
           </dl>
-          <p className={styles.mailHeadline}>Hablemos.</p>
+          <p className={styles.mailHeadline}>{ui.contact.headline}</p>
           <p className={styles.mailBody}>
             {profile.location} · {profile.remote}.
           </p>
           <a className={styles.mailSend} href={`mailto:${profile.email}`}>
-            Enviar correo
+            {ui.contact.send}
           </a>
         </div>
       </Win>
@@ -330,60 +353,75 @@ function WorkspaceContact() {
 
 /* ---------- Desktop ---------- */
 
-export function Desktop({ nowMonth }: { nowMonth: number }) {
-  const active = useSyncExternalStore(subscribeHash, readWorkspaceIndex, () => 0);
+export type Alternate = { locale: Locale; base: string; workspaceIds: string[] };
+
+export function Desktop({
+  content,
+  alternate,
+  nowMonth,
+}: {
+  content: Content;
+  /** The same desktop in the other language, for the switch. */
+  alternate: Alternate;
+  nowMonth: number;
+}) {
+  const { ui } = content;
+  const workspaces = ui.workspaces;
+  const active = useSyncExternalStore(subscribeHash, () => workspaceIndex(workspaces), () => 0);
   const clock = useSyncExternalStore(subscribeClock, readClock, () => "--:--");
 
-  function open(id: string) {
-    window.location.hash = id;
+  function open(index: number) {
+    window.location.hash = workspaces[index].id;
   }
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const index = Number(event.key) - 1;
-      if (index >= 0 && index < WORKSPACES.length) window.location.hash = WORKSPACES[index].id;
+      if (index >= 0 && index < workspaces.length) window.location.hash = workspaces[index].id;
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [workspaces]);
 
-  const workspaces = [
-    <WorkspaceHome key="inicio" onOpen={open} />,
-    <WorkspaceExperience key="experiencia" nowMonth={nowMonth} />,
-    <WorkspaceProjects key="proyectos" />,
-    <WorkspaceStack key="stack" />,
-    <WorkspaceContact key="contacto" />,
+  const panes = [
+    <WorkspaceHome key="home" content={content} onOpen={open} />,
+    <WorkspaceExperience key="experience" content={content} nowMonth={nowMonth} />,
+    <WorkspaceProjects key="projects" content={content} />,
+    <WorkspaceStack key="stack" content={content} />,
+    <WorkspaceContact key="contact" content={content} />,
   ];
+
+  // The switch keeps the visitor on the same workspace in the other language.
+  const langLinks = {
+    [content.locale]: `${content.base}/#${workspaces[active].id}`,
+    [alternate.locale]: `${alternate.base}/#${alternate.workspaceIds[active]}`,
+  } as Record<Locale, string>;
 
   return (
     <div className={styles.desktop}>
-      <nav className={styles.bar} aria-label="Workspaces">
-        <ol className={styles.workspaces}>
-          {WORKSPACES.map((ws, index) => (
-            <li key={ws.id}>
-              <a href={`#${ws.id}`} aria-current={index === active ? "page" : undefined}>
-                <kbd>{index + 1}</kbd>
-                <span>{ws.label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
+      <nav className={styles.bar} aria-label={ui.workspacesLabel}>
+        <WorkspaceLinks workspaces={workspaces} active={active} />
         <p className={styles.barTitle} aria-hidden="true">
-          {WORKSPACES[active].title}
+          {workspaces[active].title}
         </p>
-        <ul className={styles.modules} aria-hidden="true">
-          <li style={{ color: "var(--green)" }}>remoto: on</li>
-          <li style={{ color: "var(--peach)" }}>uptime {formatDuration(nowMonth - monthIndex("2021-05"))}</li>
-          <li style={{ color: "var(--mauve)" }}>PY {clock}</li>
-        </ul>
+        <div className={styles.barEnd}>
+          <ul className={styles.modules} aria-hidden="true">
+            <li style={{ color: "var(--green)" }}>{ui.modules.remote}</li>
+            <li style={{ color: "var(--peach)" }}>
+              {ui.modules.uptime} {formatDuration(nowMonth - monthIndex("2021-05"), content)}
+            </li>
+            <li style={{ color: "var(--mauve)" }}>PY {clock}</li>
+          </ul>
+          <LangSwitch current={content.locale} label={ui.languageLabel} links={langLinks} className={styles.lang} />
+        </div>
       </nav>
 
       <div className={styles.viewport}>
         <main className={styles.track} style={{ "--active": active } as React.CSSProperties}>
-          {workspaces.map((workspace, index) => (
-            <div key={WORKSPACES[index].id} className={styles.workspace} inert={index !== active}>
-              {workspace}
+          {panes.map((pane, index) => (
+            <div key={workspaces[index].id} className={styles.workspace} inert={index !== active}>
+              {pane}
             </div>
           ))}
         </main>

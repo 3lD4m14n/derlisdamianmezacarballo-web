@@ -1,5 +1,5 @@
 /**
- * Single source of truth for the site's copy. Every design direction and the CV read from here.
+ * Spanish copy for the site and the CV. content/en.ts mirrors it in English: change both together.
  *
  * Honesty rules from the professional dossier, keep them when editing:
  * - MCP: team effort. "Desarrollé varios servidores MCP en un esfuerzo de equipo", never "lideré".
@@ -8,45 +8,9 @@
  * - Salary expectations and the job-application history never go on the site.
  */
 
-export type Experience = {
-  id: string;
-  company: string;
-  place: string;
-  role: string;
-  /** ISO month, e.g. "2021-05". */
-  start: string;
-  /** ISO month, or null while the role is ongoing. */
-  end: string | null;
-  context: string;
-  highlights: string[];
-  stack: string[];
-};
+import type { Content, Experience, Metric, Profile, Project, SkillGroup, Ui } from "./types";
 
-export type Project = {
-  id: string;
-  title: string;
-  client: string;
-  need: string;
-  built: string;
-  result: string;
-  stack: string[];
-};
-
-export type Metric = {
-  id: string;
-  value: string;
-  unit: string;
-  label: string;
-  note: string;
-};
-
-export type SkillGroup = {
-  id: string;
-  label: string;
-  items: string[];
-};
-
-export const profile = {
+const profile: Profile = {
   fullName: "Derlis Damián Meza Carballo",
   shortName: "Derlis Meza",
   surnames: "Meza Carballo",
@@ -65,6 +29,7 @@ export const profile = {
   education: {
     degree: "Licenciatura en Ciencias Informáticas",
     school: "Universidad Nacional de Asunción (UNA)",
+    schoolShort: "UNA",
     status: "en curso",
   },
   tenure: "+5 años con Python/Django · últimos 2 en sistemas LLM en producción",
@@ -76,7 +41,7 @@ export const profile = {
   updated: "octubre de 2026",
 };
 
-export const experience: Experience[] = [
+const experience: Experience[] = [
   {
     id: "clt-banco",
     company: "CLT · Banco Continental",
@@ -151,7 +116,7 @@ export const experience: Experience[] = [
   },
 ];
 
-export const metrics: Metric[] = [
+const metrics: Metric[] = [
   {
     id: "docs",
     value: "~3.000",
@@ -182,7 +147,7 @@ export const metrics: Metric[] = [
   },
 ];
 
-export const projects: Project[] = [
+const projects: Project[] = [
   {
     id: "ocr-ia",
     title: "OCR + IA para documentos bancarios",
@@ -244,7 +209,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills: SkillGroup[] = [
+const skills: SkillGroup[] = [
   {
     id: "ai",
     label: "IA, RAG y agentes",
@@ -301,29 +266,62 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-/** Months between two ISO months, from a fixed epoch. */
-export function monthIndex(iso: string): number {
-  const [year, month] = iso.split("-").map(Number);
-  return year * 12 + (month - 1);
-}
 
-/** "3a 6m" style duration between two month indexes. */
-export function formatDuration(months: number): string {
-  const years = Math.floor(months / 12);
-  const rest = months % 12;
-  if (years === 0) return `${rest}m`;
-  return rest === 0 ? `${years}a` : `${years}a ${rest}m`;
-}
+const ui: Ui = {
+  languageLabel: "Idioma",
+  description: `${profile.role} en ${profile.location}. ${profile.pitch}`,
+  months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  present: "presente",
+  yearShort: "a",
+  workspaces: [
+    { id: "inicio", label: "inicio", title: "fastfetch" },
+    { id: "experiencia", label: "experiencia", title: "lazygit ~/carrera" },
+    { id: "proyectos", label: "proyectos", title: "yazi ~/proyectos" },
+    { id: "stack", label: "stack", title: "tree ~/stack" },
+    { id: "contacto", label: "contacto", title: "aerc" },
+  ],
+  workspacesLabel: "Workspaces",
+  fetch: {
+    name: "Nombre",
+    role: "Rol",
+    host: "Host",
+    uptime: "Uptime",
+    mode: "Modo",
+    languages: "Idiomas",
+    education: "Formación",
+  },
+  bioTitle: "nvim perfil.md",
+  openExperience: "[ver experiencia]",
+  openProjects: "[ver proyectos]",
+  openCv: "[abrir cv]",
+  metricsTitle: "métricas",
+  branchesTitle: "lazygit · ramas",
+  projectsDir: "~/proyectos",
+  contact: {
+    title: "aerc · nuevo mensaje",
+    to: "Para",
+    attachment: "Adjunto",
+    cvFile: "cv-derlis-meza",
+    headline: "Hablemos.",
+    send: "Enviar correo",
+  },
+  modules: { remote: "remoto: on", uptime: "uptime" },
+  notFound: {
+    title: "Página no encontrada",
+    pathFallback: "esta-ruta",
+    error: "cd: no existe ese directorio",
+    body: "Esta página no existe. Elige un workspace o vuelve al inicio.",
+    home: "Volver al inicio",
+  },
+  cv: {
+    title: "CV",
+    back: "← Volver",
+    print: "Guardar como PDF",
+    profile: "Perfil",
+    experience: "Experiencia",
+    skills: "Conocimiento",
+    education: "Formación e idiomas",
+  },
+};
 
-const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-
-/** "may 2021" from "2021-05". */
-export function formatMonth(iso: string): string {
-  const [year, month] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${year}`;
-}
-
-/** "may 2021 – nov 2024" or "feb 2026 – presente". */
-export function formatPeriod(start: string, end: string | null): string {
-  return `${formatMonth(start)} – ${end ? formatMonth(end) : "presente"}`;
-}
+export const es: Content = { locale: "es", base: "", profile, experience, metrics, projects, skills, ui };

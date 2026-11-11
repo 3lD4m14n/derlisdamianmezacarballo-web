@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // Emit /cv/index.html so plain static hosts resolve clean URLs without rewrites.
   trailingSlash: true,
+  // Two root layouts, (es) and (en), so the 404 page lives in app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;
