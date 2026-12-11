@@ -90,6 +90,10 @@ export function CvPage({ locale }: { locale: Locale }) {
           </p>
           <p>{profile.languages.map((language) => `${language.name}: ${language.level}`).join(" · ")}.</p>
         </section>
+
+        <footer className={styles.updated}>
+          {ui.cv.updated}: {profile.updated}
+        </footer>
       </article>
     </div>
   );

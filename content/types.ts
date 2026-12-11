@@ -121,6 +121,7 @@ export type Ui = {
     skills: string;
     stack: string;
     education: string;
+    updated: string;
   };
 };
 

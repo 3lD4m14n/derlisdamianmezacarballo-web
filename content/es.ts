@@ -38,7 +38,7 @@ const profile: Profile = {
     "Desde backends robustos en Python y interfaces en React y Next.js hasta agentes autónomos, pipelines RAG con memoria iterativa y procesamiento inteligente de documentos con OCR y visión computacional.",
   about:
     "He aportado valor tanto en startups de alto crecimiento en Silicon Valley como en grandes corporaciones de medios y del sector bancario. Aplico prácticas de seguridad de IA en entornos regulados y gestiono equipos de desarrollo bajo Agile/Scrum.",
-  updated: "octubre de 2026",
+  updated: "diciembre de 2026",
 };
 
 const experience: Experience[] = [
@@ -322,6 +322,7 @@ const ui: Ui = {
     skills: "Conocimiento",
     stack: "Stack",
     education: "Formación e idiomas",
+    updated: "Actualizado",
   },
 };
 
