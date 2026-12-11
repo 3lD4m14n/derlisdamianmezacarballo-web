@@ -64,6 +64,9 @@ export function CvPage({ locale }: { locale: Locale }) {
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
+              <p className={styles.jobStack}>
+                <span>{ui.cv.stack}:</span> {job.stack.join(", ")}
+              </p>
             </div>
           ))}
         </section>

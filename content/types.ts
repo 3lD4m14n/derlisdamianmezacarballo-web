@@ -119,6 +119,7 @@ export type Ui = {
     profile: string;
     experience: string;
     skills: string;
+    stack: string;
     education: string;
   };
 };

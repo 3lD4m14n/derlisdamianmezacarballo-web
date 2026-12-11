@@ -44,13 +44,13 @@ const profile: Profile = {
 const experience: Experience[] = [
   {
     id: "clt-banco",
-    company: "CLT · Banco Continental",
+    company: "Banco Continental",
     place: "Paraguay",
     role: "Senior Full Stack AI Developer",
     start: "2026-02",
     end: null,
     context:
-      "Iniciativas de IA y virtualización documental aplicadas directamente al ecosistema de Banco Continental.",
+      "Contratado por CLT para proyectos de IA y virtualización documental de Banco Continental, en su casa matriz.",
     highlights: [
       "Diseño del sistema centralizado de OCR e IA que lee, clasifica y almacena pagarés, extractos, cédulas y contratos: ~3.000 documentos por semana.",
       "Pipelines adaptativos: modelos deterministas para documentos oficiales (>90% de precisión general, tendiente al 100% en cédulas) y modelos más autónomos para restaurar texto histórico o deteriorado.",
@@ -59,7 +59,7 @@ const experience: Experience[] = [
       "Seguridad de IA estricta: enmascarado de datos sensibles con AWS Comprehend, guardrails y validación de salidas.",
       "Golden Dataset por iteración, evaluaciones y observabilidad con LangFuse, y revisión humana antes de desplegar.",
     ],
-    stack: ["Python", "React", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles"],
+    stack: ["Python", "React", "C#", ".NET", "Java", "Spring Boot", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles"],
   },
   {
     id: "autograph",
@@ -94,7 +94,7 @@ const experience: Experience[] = [
       "Agente de análisis competitivo con clustering para detectar tendencias y tópicos en redes sociales en tiempo real.",
       "CRM corporativo con RAG e integración con Meta API para canalizar conversaciones hacia cada departamento.",
     ],
-    stack: ["Agentes autónomos", "RAG", "Clustering", "Meta API", "Guardrails"],
+    stack: ["Agentes autónomos", "C#", ".NET", "Java", "Spring Boot", "RAG", "Clustering", "Meta API", "Guardrails"],
   },
   {
     id: "solvan",
@@ -151,7 +151,7 @@ const projects: Project[] = [
   {
     id: "ocr-ia",
     title: "OCR + IA para documentos bancarios",
-    client: "Banco Continental · CLT",
+    client: "Banco Continental",
     need: "Pagarés, extractos, cédulas y contratos debían leerse, clasificarse y almacenarse en las bases corporativas.",
     built:
       "Sistema centralizado con pipelines adaptativos: modelos deterministas para documentos oficiales y modelos más autónomos y ligeros para restaurar texto antiguo o deteriorado.",
@@ -181,7 +181,7 @@ const projects: Project[] = [
   {
     id: "mcp",
     title: "Sistemas internos como servidores MCP",
-    client: "Banco Continental · CLT",
+    client: "Banco Continental",
     need: "Otros proyectos de IA del banco necesitaban acceder a datos de sociedades, documentos e información de clientes.",
     built:
       "Desarrollé varios servidores MCP en un esfuerzo de equipo, con el trabajo repartido por sector o dominio.",
@@ -229,7 +229,7 @@ const skills: SkillGroup[] = [
   {
     id: "backend",
     label: "Backend",
-    items: ["Python", "Django", "DRF", "FastAPI", "Node.js", "Celery", "N8N", "REST", "Swagger / OpenAPI"],
+    items: ["Python", "Django", "DRF", "FastAPI", "C#", ".NET", "Java", "Spring Boot", "Node.js", "Celery", "N8N", "REST", "Swagger / OpenAPI"],
   },
   { id: "frontend", label: "Frontend", items: ["React", "Next.js", "Angular"] },
   {
@@ -320,6 +320,7 @@ const ui: Ui = {
     profile: "Perfil",
     experience: "Experiencia",
     skills: "Conocimiento",
+    stack: "Stack",
     education: "Formación e idiomas",
   },
 };
