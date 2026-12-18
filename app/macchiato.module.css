@@ -356,14 +356,28 @@
 }
 
 .mdLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   font-size: 14px;
   font-variation-settings: "MONO" 1, "CASL" 0.35;
 }
 
 .mdLinks button,
 .mdLinks a {
+  padding: 2px 0;
   color: var(--blue);
   text-decoration: none;
+}
+
+/* An ASCII arrow marks each line as something to follow; the empty alt keeps screen readers quiet. */
+.mdLinks button::before,
+.mdLinks a::before {
+  content: "->" / "";
+  display: inline-block; /* keeps the hover underline off the arrow */
+  margin-right: 1ch;
+  color: var(--blue);
 }
 
 .mdLinks button:hover,
