@@ -59,7 +59,7 @@ const experience: Experience[] = [
       "Seguridad de IA estricta: enmascarado de datos sensibles con AWS Comprehend, guardrails y validación de salidas.",
       "Golden Dataset por iteración, evaluaciones y observabilidad con LangFuse, y revisión humana antes de desplegar.",
     ],
-    stack: ["Python", "React", "C#", ".NET", "Java", "Spring Boot", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles"],
+    stack: ["Python", "React", "C#", ".NET", "Java", "Spring Boot", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "autograph",
@@ -77,7 +77,7 @@ const experience: Experience[] = [
       "Inicio de sesión con Google (OAuth 2.0), JWT y sistema de roles y permisos.",
       "Enmascarado equilibrado: guardrails y validación que conservan el nombre, los lugares y las historias que la biografía necesita.",
     ],
-    stack: ["Next.js", "React", "RAG", "Vector DB", "Voice AI", "OAuth 2.0", "Scrum"],
+    stack: ["Next.js", "React", "RAG", "Vector DB", "Voice AI", "OAuth 2.0", "Scrum", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "clt-lead",
@@ -94,7 +94,7 @@ const experience: Experience[] = [
       "Agente de análisis competitivo con clustering para detectar tendencias y tópicos en redes sociales en tiempo real.",
       "CRM corporativo con RAG e integración con Meta API para canalizar conversaciones hacia cada departamento.",
     ],
-    stack: ["Agentes autónomos", "C#", ".NET", "Java", "Spring Boot", "RAG", "Clustering", "Meta API", "Guardrails"],
+    stack: ["Agentes autónomos", "C#", ".NET", "Java", "Spring Boot", "RAG", "Clustering", "Meta API", "Guardrails", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "solvan",
@@ -112,7 +112,7 @@ const experience: Experience[] = [
       "Módulos en Django, FastAPI y Celery, frontend en React y Angular, PostgreSQL y Snowflake para analytics.",
       "Integración pionera de la API de Asistentes de OpenAI para automatizar la atención y derivación en el CRM.",
     ],
-    stack: ["Django", "FastAPI", "Celery", "PostgreSQL", "Snowflake", "GitHub Actions"],
+    stack: ["Django", "FastAPI", "Celery", "PostgreSQL", "Snowflake", "GitHub Actions", "Docker", "Kubernetes", "CI/CD"],
   },
 ];
 
@@ -224,6 +224,7 @@ const skills: SkillGroup[] = [
       "API de OpenAI",
       "Voice AI",
       "MCP",
+      "Claude Code",
     ],
   },
   {
@@ -252,7 +253,7 @@ const skills: SkillGroup[] = [
   {
     id: "devops",
     label: "DevOps",
-    items: ["GitHub Actions", "Docker", "Zero-downtime", "Rollback"],
+    items: ["GitHub Actions", "CI/CD", "Docker", "Kubernetes", "Zero-downtime", "Rollback"],
   },
   {
     id: "quality",

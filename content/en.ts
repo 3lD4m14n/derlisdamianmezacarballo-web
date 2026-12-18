@@ -58,7 +58,7 @@ const experience: Experience[] = [
       "Strict AI safety: sensitive-data masking with AWS Comprehend, guardrails and output validation.",
       "A Golden Dataset per iteration, evaluations and observability with LangFuse, and human review before every release.",
     ],
-    stack: ["Python", "React", "C#", ".NET", "Java", "Spring Boot", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles"],
+    stack: ["Python", "React", "C#", ".NET", "Java", "Spring Boot", "Event-Driven", "MCP", "AWS Comprehend", "LangFuse", "JWT + roles", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "autograph",
@@ -76,7 +76,7 @@ const experience: Experience[] = [
       "Google sign-in (OAuth 2.0), JWT and a roles and permissions system.",
       "Balanced masking: guardrails and validation that keep the names, places and stories each biography needs.",
     ],
-    stack: ["Next.js", "React", "RAG", "Vector DB", "Voice AI", "OAuth 2.0", "Scrum"],
+    stack: ["Next.js", "React", "RAG", "Vector DB", "Voice AI", "OAuth 2.0", "Scrum", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "clt-lead",
@@ -93,7 +93,7 @@ const experience: Experience[] = [
       "Competitive analysis agent using clustering to spot social media trends and topics in real time.",
       "Corporate CRM with RAG and Meta API integration to route conversations to each department.",
     ],
-    stack: ["Autonomous agents", "C#", ".NET", "Java", "Spring Boot", "RAG", "Clustering", "Meta API", "Guardrails"],
+    stack: ["Autonomous agents", "C#", ".NET", "Java", "Spring Boot", "RAG", "Clustering", "Meta API", "Guardrails", "Docker", "Kubernetes", "CI/CD", "Claude Code"],
   },
   {
     id: "solvan",
@@ -110,7 +110,7 @@ const experience: Experience[] = [
       "Modules in Django, FastAPI and Celery, React and Angular frontends, PostgreSQL and Snowflake for analytics.",
       "Early integration of the OpenAI Assistants API to automate support and routing in the CRM.",
     ],
-    stack: ["Django", "FastAPI", "Celery", "PostgreSQL", "Snowflake", "GitHub Actions"],
+    stack: ["Django", "FastAPI", "Celery", "PostgreSQL", "Snowflake", "GitHub Actions", "Docker", "Kubernetes", "CI/CD"],
   },
 ];
 
@@ -221,6 +221,7 @@ const skills: SkillGroup[] = [
       "OpenAI API",
       "Voice AI",
       "MCP",
+      "Claude Code",
     ],
   },
   {
@@ -242,7 +243,7 @@ const skills: SkillGroup[] = [
   {
     id: "devops",
     label: "DevOps",
-    items: ["GitHub Actions", "Docker", "Zero-downtime", "Rollback"],
+    items: ["GitHub Actions", "CI/CD", "Docker", "Kubernetes", "Zero-downtime", "Rollback"],
   },
   {
     id: "quality",
